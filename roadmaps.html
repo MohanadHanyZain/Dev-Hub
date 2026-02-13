@@ -7,22 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root { --bg: #010409; --card: #0d1117; --border: #30363d; --accent: #2f81f7; }
-        body { background-color: var(--bg); color: #c9d1d9; font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif; }
-        
-        .glass-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; transition: 0.3s; }
-        
-        /* تصميم المحطات داخل الـ Roadmap */
-        .milestone-box { border-right: 2px solid var(--border); position: relative; padding-right: 2rem; }
-        .milestone-box::before { 
-            content: ""; position: absolute; right: -7px; top: 0; 
-            width: 12px; height: 12px; border-radius: 50%; 
-            background: var(--accent); border: 2px solid var(--bg); 
-        }
-        
-        .source-tag { font-size: 10px; font-bold; padding: 2px 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body class="p-6 md:p-12">
     
@@ -41,24 +26,6 @@
     </div>
 </div>
 
-<style>
-    /* تأثير الانتقال بين الصفحات */
-    .page-fade-in {
-        animation: fadeIn 0.6s ease-out forwards;
-    }
-    
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* كلاس لإخفاء الـ Loader بنعومة */
-    .loader-hide {
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.8s ease-out;
-    }
-</style>
 
     <header class="max-w-6xl mx-auto mb-16">
         <div class="flex flex-col md:flex-row justify-between items-end gap-6">

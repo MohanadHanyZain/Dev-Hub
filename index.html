@@ -3,291 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevHub | Home Control</title>
+    <title>DevHub | Main Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root { --bg: #010409; --card: #0d1117; --border: #30363d; --accent-blue: #2f81f7; }
-        body { background-color: var(--bg); color: #c9d1d9; font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif; }
-        
-        .glass-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; transition: all 0.3s ease; }
-        .glass-card:hover { border-color: #8b949e; background: #161b22; }
-        
-        .section-label { font-size: 10px; font-weight: 700; color: #8b949e; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
-        .section-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-        
-        #menu-drawer { transition: transform 0.4s ease; z-index: 1000; }
-        .menu-hidden { transform: translateX(100%); }
-
-        /* تأثير نبض خفيف لعلامة الأونلاين */
-        .online-dot { width: 8px; height: 8px; background: #238636; border-radius: 50%; display: inline-block; position: relative; }
-        .online-dot::after { content: ''; position: absolute; width: 100%; height: 100%; background: #238636; border-radius: 50%; animate: pulse 2s infinite; opacity: 0.5; }
-        @keyframes pulse { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(2.5); opacity: 0; } }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen app-bg">
     
-    
-    <div id="loader" class="fixed inset-0 bg-[#010409] z-[9999] flex flex-col items-center justify-center">
-    <div class="relative">
-        <div class="w-20 h-20 border-2 border-blue-500/20 rounded-2xl flex items-center justify-center animate-pulse">
-            <i class="fas fa-code text-3xl text-blue-500"></i>
-        </div>
-        <div class="absolute inset-0 border-t-2 border-blue-500 rounded-2xl animate-spin"></div>
-    </div>
-    <div class="mt-6 text-center">
-        <p class="text-[10px] font-mono text-blue-500 uppercase tracking-[0.3em] mb-2">Initializing OS...</p>
-        <div class="w-48 h-[2px] bg-gray-900 rounded-full overflow-hidden">
-            <div id="progress-bar" class="h-full bg-blue-500 w-0 transition-all duration-500"></div>
-        </div>
-    </div>
-</div>
-
-<style>
-    /* تأثير الانتقال بين الصفحات */
-    .page-fade-in {
-        animation: fadeIn 0.6s ease-out forwards;
-    }
-    
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* كلاس لإخفاء الـ Loader بنعومة */
-    .loader-hide {
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.8s ease-out;
-    }
-</style>
-
-    <div id="overlay" onclick="toggleMenu()" class="fixed inset-0 bg-black/80 hidden z-[900]"></div>
-    <aside id="menu-drawer" class="fixed top-0 right-0 h-full w-80 bg-[#0d1117] border-l border-[#30363d] p-8 menu-hidden">
-        <div class="flex justify-between items-center mb-10">
-            <h2 class="font-bold text-blue-500 font-mono">ALL_FEATURES_V1</h2>
-            <button onclick="toggleMenu()" class="text-2xl text-gray-500 hover:text-white">&times;</button>
-        </div>
-        <div class="space-y-6 text-sm">
-            <div>
-                <p class="text-xs font-bold text-gray-600 mb-2 uppercase">1. Core</p>
-                <ul class="space-y-1 opacity-70"><li>UI System</li><li>Dark Mode</li><li>GitHub Theme</li><li>Identity & Profiles</li></ul>
+    <div id="main-loader" class="intro-loader">
+        <div class="loader-content">
+            <div class="loader-logo-box">
+                <i class="fas fa-code loader-icon"></i>
             </div>
-            <div>
-                <p class="text-xs font-bold text-blue-600 mb-2 uppercase">2. Dev Tools</p>
-                <ul class="space-y-1"><li>AI Chatbot</li><li>Data Converter</li><li>Security Checker</li><li>Performance Lab</li><li>Regex Manager</li><li>Code Beautifier</li></ul>
+            <div class="loader-spinner"></div>
+        </div>
+        <div class="loader-status">
+            <p class="status-text">Initializing OS...</p>
+            <div class="progress-track">
+                <div id="loader-progress" class="progress-fill"></div>
             </div>
         </div>
+    </div>
+
+    <div id="drawer-overlay" class="drawer-overlay hidden"></div>
+    <aside id="side-drawer" class="side-drawer drawer-hidden">
+        <div class="drawer-header">
+            <h2 class="drawer-title">PLATFORM_RESOURCES</h2>
+            <button id="close-drawer" class="close-btn">&times;</button>
+        </div>
+        <nav class="drawer-nav">
+            <div class="nav-group">
+                <p class="group-label">Core System</p>
+                <ul class="nav-links">
+                    <li><a href="index.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user-circle"></i> My Identity</a></li>
+                </ul>
+            </div>
+            <div class="nav-group">
+                <p class="group-label">Dev Ecosystem</p>
+                <ul class="nav-links">
+                    <li><a href="roadmaps.html"><i class="fas fa-route"></i> Learning Paths</a></li>
+                    <li><a href="tech-feed.html"><i class="fas fa-rss"></i> Tech Feed</a></li>
+                </ul>
+            </div>
+        </nav>
     </aside>
 
-    <nav class="border-b border-[#30363d] bg-[#010409]/80 backdrop-blur-md sticky top-0 z-50 px-6 py-3 flex justify-between items-center">
-        <div class="flex items-center gap-6">
-            <button onclick="toggleMenu()" class="hover:text-blue-500 transition"><i class="fas fa-bars text-xl"></i></button>
-            <span class="font-bold text-lg font-mono tracking-tighter">PLATFORM_OS <span class="text-[10px] text-blue-500 bg-blue-500/10 px-1 rounded">v2.0</span></span>
+    <nav class="main-navbar">
+        <div class="nav-left">
+            <button id="menu-toggle-btn" class="menu-trigger"><i class="fas fa-bars"></i></button>
+            <span class="brand-logo">PLATFORM_OS <span class="version-tag">v2.0</span></span>
         </div>
-        <div class="flex items-center gap-4">
-            <div class="flex items-center gap-3 px-3 py-1.5 rounded-full border border-[#30363d] bg-[#0d1117] hover:border-gray-500 transition cursor-pointer">
-                <div class="text-right hidden sm:block">
-                    <p class="text-[10px] font-bold text-white leading-none">مهند</p>
-                    <p class="text-[9px] text-gray-500 uppercase">Developer</p>
+        <div class="nav-right">
+            <div class="user-identity-trigger">
+                <div class="user-meta">
+                    <p class="user-name">مهند</p>
+                    <p class="user-rank">Developer</p>
                 </div>
-                <div class="relative">
-                    <img src="https://ui-avatars.com/api/?name=Muhannad&background=0D8ABC&color=fff" class="h-8 w-8 rounded-full border border-blue-500/50" alt="Profile">
-                    <span class="online-dot absolute bottom-0 right-0 border-2 border-[#010409]"></span>
+                <div class="avatar-wrapper">
+                    <img src="https://ui-avatars.com/api/?name=Muhannad&background=0D8ABC&color=fff" class="user-avatar" alt="Profile">
+                    <span class="status-dot"></span>
                 </div>
             </div>
         </div>
     </nav>
 
-    <main class="max-w-7xl mx-auto p-6 space-y-10 mt-4">
+    <main class="main-container">
 
-        <header class="mb-12">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <h1 class="text-3xl font-bold text-white tracking-tight flex items-center gap-3">
-                        أهلاً بك، مهند <span class="text-2xl animate-bounce">👋</span>
-                    </h1>
-                    <p class="text-gray-500 mt-2 text-sm max-w-xl">
-                        مرحباً بك في لوحة التحكم الخاصة بك. كل الأدوات والمسارات البرمجية جاهزة للعمل.
-                    </p>
-                </div>
-                <div class="flex gap-3">
-                    <div class="glass-card px-4 py-2 flex items-center gap-3">
-                        <i class="fas fa-calendar-alt text-blue-500"></i>
-                        <span class="text-xs font-mono" id="current-date">Feb 12, 2026</span>
-                    </div>
+        <header class="page-header">
+            <div class="header-content">
+                <h1 class="welcome-title">أهلاً بك، مهند <span class="emoji-wave">👋</span></h1>
+                <p class="welcome-subtitle">مرحباً بك في لوحة التحكم الخاصة بك. كل الأدوات والمسارات البرمجية جاهزة للعمل.</p>
+            </div>
+            <div class="header-widgets">
+                <div class="glass-card date-widget">
+                    <i class="fas fa-calendar-day"></i>
+                    <span id="display-date">Feb 13, 2026</span>
                 </div>
             </div>
         </header>
 
-        <section>
-            <h2 class="section-label">02 Dev Tools Lab</h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                <div class="glass-card p-4 text-center cursor-pointer group">
-                    <i class="fas fa-robot text-blue-500 mb-2 block group-hover:scale-110 transition"></i>
-                    <span class="text-xs font-semibold">AI Chatbot</span>
+        <section class="module-section">
+            <h2 class="module-label">02 Dev Tools Lab</h2>
+            <div class="tools-grid">
+                <div class="tool-item glass-card group">
+                    <i class="fas fa-robot tool-icon icon-ai"></i>
+                    <span class="tool-label">AI Chatbot</span>
                 </div>
-                <div class="glass-card p-4 text-center cursor-pointer group">
-                    <i class="fas fa-sync text-purple-500 mb-2 block group-hover:scale-110 transition"></i>
-                    <span class="text-xs font-semibold">Data Converter</span>
+                <div class="tool-item glass-card group">
+                    <i class="fas fa-sync tool-icon icon-converter"></i>
+                    <span class="tool-label">Data Converter</span>
                 </div>
-                <div class="glass-card p-4 text-center cursor-pointer group">
-                    <i class="fas fa-shield-alt text-red-500 mb-2 block group-hover:scale-110 transition"></i>
-                    <span class="text-xs font-semibold">Security Checker</span>
+                <div class="tool-item glass-card group">
+                    <i class="fas fa-shield-alt tool-icon icon-security"></i>
+                    <span class="tool-label">Security Checker</span>
                 </div>
-                <div class="glass-card p-4 text-center cursor-pointer group">
-                    <i class="fas fa-flask text-green-500 mb-2 block group-hover:scale-110 transition"></i>
-                    <span class="text-xs font-semibold">Performance Lab</span>
+                <div class="tool-item glass-card group">
+                    <i class="fas fa-flask tool-icon icon-perf"></i>
+                    <span class="tool-label">Performance Lab</span>
                 </div>
-                <div class="glass-card p-4 text-center cursor-pointer group">
-                    <i class="fas fa-code text-yellow-500 mb-2 block group-hover:scale-110 transition"></i>
-                    <span class="text-xs font-semibold">Regex Manager</span>
+                <div class="tool-item glass-card group">
+                    <i class="fas fa-code tool-icon icon-regex"></i>
+                    <span class="tool-label">Regex Manager</span>
                 </div>
-                <div class="glass-card p-4 text-center cursor-pointer group">
-                    <i class="fas fa-broom text-gray-400 mb-2 block group-hover:scale-110 transition"></i>
-                    <span class="text-xs font-semibold">Beautifier</span>
+                <div class="tool-item glass-card group">
+                    <i class="fas fa-broom tool-icon icon-clean"></i>
+                    <span class="tool-label">Beautifier</span>
                 </div>
             </div>
         </section>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <div class="lg:col-span-2 space-y-6">
-        <h2 class="section-label">04 Learning & Career Module</h2>
-        <div class="glass-card p-6 overflow-hidden relative">
-            <div class="flex justify-between items-start mb-8">
-                <div>
-                    <h3 class="text-xl font-bold mb-1">Roadmaps & Knowledge</h3>
-                    <p class="text-sm text-gray-500">استكشف مسارات التعلم والمفاهيم البرمجية</p>
-                </div>
-                <span class="bg-blue-600/10 text-blue-500 text-[10px] font-bold px-2 py-1 rounded">API_FEED_ACTIVE</span>
-            </div>
+        <div class="dashboard-split-grid">
             
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                
-                <a href="roadmaps.html" class="p-4 border border-[#30363d] rounded-xl bg-black/20 hover:border-green-500/50 transition cursor-pointer block group">
-                    <h4 class="font-bold text-sm mb-2 group-hover:text-green-500 transition">
-                        <i class="fas fa-route mr-2 text-green-500"></i> Roadmaps
-                    </h4>
-                    <p class="text-[10px] text-gray-500 tracking-tight">مسارات تفصيلية لكل تخصص برمجي.</p>
-                </a>
-                
-                <a href="concepts.html" class="p-4 border border-[#30363d] rounded-xl bg-black/20 hover:border-blue-500/50 transition cursor-pointer block group">
-                    <h4 class="font-bold text-sm mb-2 group-hover:text-blue-500 transition">
-                        <i class="fas fa-book mr-2 text-blue-500"></i> Concept Explanations
-                    </h4>
-                    <p class="text-[10px] text-gray-500 tracking-tight">تبسيط أعقد المفاهيم التقنية.</p>
-                </a>
-                
-                <a href="mini-courses.html" class="p-4 border border-[#30363d] rounded-xl bg-black/20 hover:border-purple-500/50 transition cursor-pointer block group">
-                    <h4 class="font-bold text-sm mb-2 group-hover:text-purple-500 transition">
-                        <i class="fas fa-graduation-cap mr-2 text-purple-500"></i> Mini Courses
-                    </h4>
-                    <p class="text-[10px] text-gray-500 tracking-tight">دورات مكثفة وسريعة للمحترفين.</p>
-                </a>
-                
-                <a href="tech-feed.html" class="p-4 border border-[#30363d] rounded-xl bg-black/20 hover:border-orange-500/50 transition cursor-pointer block group">
-                    <h4 class="font-bold text-sm mb-2 group-hover:text-orange-500 transition">
-                        <i class="fas fa-rss mr-2 text-orange-500"></i> Tech Feed
-                    </h4>
-                    <p class="text-[10px] text-gray-500 tracking-tight">آخر أخبار التقنية والتحديثات.</p>
-                </a>
-                
-                <a href="blog.html" class="p-4 border border-[#30363d] rounded-xl bg-black/20 hover:border-pink-500/50 transition cursor-pointer block group md:col-span-2">
-                    <h4 class="font-bold text-sm mb-2 group-hover:text-pink-500 transition">
-                        <i class="fas fa-pen-nib mr-2 text-pink-500"></i> Blog
-                    </h4>
-                    <p class="text-[10px] text-gray-500 tracking-tight">مقالات تقنية حصرية وشروحات متقدمة من قلب التجربة.</p>
-                </a>
-                
-            </div>
-        </div>
-    </div>
-    
-    <div class="space-y-6">
-        <h2 class="section-label">03 Community Module</h2>
-        <div class="glass-card p-6 bg-gradient-to-b from-[#161b22] to-[#0d1117]">
-            <div class="space-y-4">
-                <a href="community-qa.html" class="flex items-center justify-between p-3 hover:bg-white/5 rounded-lg transition cursor-pointer group">
-                    <span class="text-sm group-hover:text-blue-400">Q&A System</span>
-                    <i class="fas fa-chevron-left text-[10px] text-gray-600 group-hover:translate-x-[-4px] transition-transform"></i>
-                </a>
-                <a href="community-forum.html" class="flex items-center justify-between p-3 hover:bg-white/5 rounded-lg transition cursor-pointer group">
-                    <span class="text-sm group-hover:text-blue-400">Tech Forums</span>
-                    <i class="fas fa-chevron-left text-[10px] text-gray-600 group-hover:translate-x-[-4px] transition-transform"></i>
-                </a>
-                <div class="mt-6 pt-6 border-t border-gray-800">
-                    <div class="flex items-center gap-2 mb-4">
-                        <i class="fas fa-trophy text-yellow-500 text-sm"></i>
-                        <span class="text-xs font-bold uppercase tracking-widest text-yellow-500">Challenges</span>
+            <div class="learning-area lg:col-span-2">
+                <h2 class="module-label">04 Learning & Career Module</h2>
+                <div class="glass-card main-learning-hub">
+                    <div class="hub-header">
+                        <div class="hub-info">
+                            <h3 class="hub-title">Roadmaps & Knowledge</h3>
+                            <p class="hub-desc">استكشف مسارات التعلم والمفاهيم البرمجية</p>
+                        </div>
+                        <span class="status-badge">API_FEED_ACTIVE</span>
                     </div>
-                    <div class="space-y-2">
-                        <div class="text-[11px] p-2 bg-yellow-500/5 border border-yellow-500/20 rounded">Weekly Competitions #10</div>
-                        <div class="text-[11px] p-2 bg-white/5 rounded opacity-60">Coding Challenges</div>
+                    
+                    <div class="learning-resources-grid">
+                        <a href="roadmaps.html" class="resource-card border-green">
+                            <h4 class="resource-title"><i class="fas fa-route"></i> Roadmaps</h4>
+                            <p class="resource-text">مسارات تفصيلية لكل تخصص برمجي.</p>
+                        </a>
+                        <a href="concepts.html" class="resource-card border-blue">
+                            <h4 class="resource-title"><i class="fas fa-book"></i> Concepts</h4>
+                            <p class="resource-text">تبسيط أعقد المفاهيم التقنية.</p>
+                        </a>
+                        <a href="mini-courses.html" class="resource-card border-purple">
+                            <h4 class="resource-title"><i class="fas fa-graduation-cap"></i> Mini Courses</h4>
+                            <p class="resource-text">دورات مكثفة وسريعة للمحترفين.</p>
+                        </a>
+                        <a href="tech-feed.html" class="resource-card border-orange">
+                            <h4 class="resource-title"><i class="fas fa-rss"></i> Tech Feed</h4>
+                            <p class="resource-text">آخر أخبار التقنية والتحديثات.</p>
+                        </a>
+                        <a href="blog.html" class="resource-card border-pink md:col-span-2">
+                            <h4 class="resource-title"><i class="fas fa-pen-nib"></i> Blog</h4>
+                            <p class="resource-text">مقالات تقنية حصرية وشروحات متقدمة من قلب التجربة.</p>
+                        </a>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-        
-        <section class="mt-12">
-    <h2 class="section-label">05 Marketplace Module</h2>
-    <div class="glass-card p-8 border-r-4 border-r-purple-600 relative overflow-hidden group">
-        
-        <div class="absolute -right-20 -top-20 w-64 h-64 bg-purple-600/5 blur-[100px] group-hover:bg-purple-600/10 transition-all duration-700"></div>
-        
-        <div class="flex flex-col md:flex-row justify-between items-center gap-8 relative z-10">
-            <div class="flex items-center gap-6">
-                <div class="w-16 h-16 rounded-2xl bg-purple-600/10 border border-purple-500/20 flex items-center justify-center">
-                    <i class="fas fa-store text-2xl text-purple-500"></i>
-                </div>
-                <div>
-                    <h3 class="text-2xl font-bold text-white tracking-tight">تصفح المتجر البرمجي</h3>
-                    <p class="text-sm text-gray-500 mt-1">اكتشف أحدث القوالب، السكربتات، والحلول البرمجية الجاهزة للتنفيذ.</p>
                 </div>
             </div>
             
-            <div class="flex flex-wrap justify-center gap-4">
-                <div class="px-5 py-2.5 bg-[#161b22] border border-[#30363d] rounded-xl flex items-center gap-3">
-                    <i class="fas fa-layer-group text-purple-500 text-xs"></i>
-                    <div>
-                        <span class="text-[10px] block text-gray-500 font-bold uppercase leading-none">Category</span>
-                        <span class="text-xs font-semibold">Premium Tools</span>
+            <div class="community-area">
+                <h2 class="module-label">03 Community Module</h2>
+                <div class="glass-card community-box">
+                    <div class="community-links">
+                        <a href="community-qa.html" class="community-item group">
+                            <span>Q&A System</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                        <a href="community-forum.html" class="community-item group">
+                            <span>Tech Forums</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                        <div class="challenges-widget">
+                            <div class="challenge-tag">
+                                <i class="fas fa-trophy"></i>
+                                <span>Challenges</span>
+                            </div>
+                            <div class="challenge-list">
+                                <div class="challenge-item active">Weekly Competitions #10</div>
+                                <div class="challenge-item muted">Coding Challenges</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                
-                <div class="px-5 py-2.5 bg-[#161b22] border border-[#30363d] rounded-xl flex items-center gap-3">
-                    <i class="fas fa-code-branch text-blue-500 text-xs"></i>
-                    <div>
-                        <span class="text-[10px] block text-gray-500 font-bold uppercase leading-none">Updates</span>
-                        <span class="text-xs font-semibold">Weekly Additions</span>
-                    </div>
-                </div>
-                
-                <button class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-xl font-bold text-sm transition-all shadow-lg shadow-purple-900/20 flex items-center gap-3">
-                    دخول المتجر
-                    <i class="fas fa-arrow-left text-xs"></i>
-                </button>
             </div>
         </div>
-    </div>
-</section>
+        
+        <section class="module-section">
+            <h2 class="module-label">05 Marketplace Module</h2>
+            <div class="marketplace-banner glass-card group">
+                <div class="banner-accent-bg"></div>
+                <div class="banner-content">
+                    <div class="banner-info">
+                        <div class="banner-icon-box">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div>
+                            <h3 class="banner-title">تصفح المتجر البرمجي</h3>
+                            <p class="banner-desc">اكتشف أحدث القوالب، السكربتات، والحلول البرمجية الجاهزة للتنفيذ.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="banner-actions">
+                        <div class="action-tag">
+                            <i class="fas fa-layer-group"></i>
+                            <div class="tag-meta">
+                                <span class="tag-label">Category</span>
+                                <span class="tag-value">Premium Tools</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary-purple">
+                            دخول المتجر <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     </main>
 
-    <script>
-        function toggleMenu() {
-            const menu = document.getElementById('menu-drawer');
-            const overlay = document.getElementById('overlay');
-            menu.classList.toggle('menu-hidden');
-            overlay.classList.toggle('hidden');
-        }
-        
-        // تحديث التاريخ تلقائياً
-        document.getElementById('current-date').innerText = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    </script>
-    
     <script src="app.js"></script>
 </body>
 </html>
